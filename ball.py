@@ -12,6 +12,8 @@ class Ball:
             Ball.image = load_image('ball21x21.png')
         self.x = x if x else random.randint(300, common.court.w - 300)
         self.y = y if y else random.randint(300, common.court.h - 300)
+        self.w=self.image.w
+        self.h=self.image.h
 
     def draw(self):
         sx = self.x - common.court.window_left
@@ -22,7 +24,7 @@ class Ball:
         pass
 
     def get_bb(self):
-        return self.x - 10, self.y - 10, self.x + 10, self.y + 10
+        return self.x - self.w/2, self.y - self.h/2, self.x + self.w/2, self.y + self.h/2
 
     def handle_collision(self, group, other):
         match group:
